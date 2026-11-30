@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "climbdiff"
+version = "0.1.0"
+description = "Exploratory comparison of climbing movement from video"
+requires-python = ">=3.10,<3.13"
+dependencies = ["numpy>=1.24,<3"]
+
+[project.optional-dependencies]
+video = ["opencv-python>=4.8", "mediapipe>=0.10.14,<0.11"]
+plots = ["matplotlib>=3.7"]
+test = ["pytest>=7"]
+
+[project.scripts]
+climbdiff = "climbdiff.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["climbdiff*"]
